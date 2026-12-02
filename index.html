@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobBoard HK 搵工易 — 香港搵工平台</title>
+<meta name="description" content="JobBoard HK 搵工易 — 香港職位搜尋平台，IT、銀行金融、行政、銷售、市場推廣等最新職位。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="logo" href="#">JobBoard <span>HK</span> <small>搵工易</small></a>
+    <nav class="nav-links">
+      <a href="#jobs">搵工</a><a href="#jobs">行業分類</a><a href="#post">僱主招聘</a><a href="#" id="navSaved">已儲存職位 <span id="savedCount" class="badge">0</span></a>
+    </nav>
+    <button class="btn btn-primary" id="navPostBtn">刊登職位</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>搵份好工，由呢度開始</h1>
+    <p>搜尋香港最新職位空缺 — IT、銀行金融、行政、銷售、市場推廣、會計、工程、客戶服務</p>
+    <form id="searchForm" class="search-bar">
+      <input id="keyword" type="text" placeholder="職位名稱、公司或關鍵字，例如：程式員、銀行、文員" aria-label="關鍵字">
+      <select id="searchLocation" aria-label="地區">
+        <option value="">全部地區</option>
+      </select>
+      <button class="btn btn-search" type="submit">🔍 搜尋職位</button>
+    </form>
+    <div class="chips" id="categoryChips"></div>
+  </div>
+</section>
+
+<main class="container layout" id="jobs">
+  <aside class="filters">
+    <h3>篩選條件</h3>
+    <label>行業分類
+      <select id="filterCategory"><option value="">全部行業</option></select>
+    </label>
+    <label>工作地區
+      <select id="filterLocation"><option value="">全部地區</option></select>
+    </label>
+    <label>工作類型
+      <select id="filterType">
+        <option value="">全部類型</option><option>Full-time 全職</option><option>Part-time 兼職</option><option>Contract 合約</option>
+      </select>
+    </label>
+    <label>最低月薪 (HK$)
+      <select id="filterSalary">
+        <option value="0">不限</option><option value="15000">HK$15,000+</option><option value="20000">HK$20,000+</option><option value="30000">HK$30,000+</option><option value="40000">HK$40,000+</option><option value="60000">HK$60,000+</option>
+      </select>
+    </label>
+    <label>排序
+      <select id="sortBy"><option value="date">最新刊登</option><option value="salary-desc">薪金：高至低</option><option value="salary-asc">薪金：低至高</option></select>
+    </label>
+    <label class="check"><input type="checkbox" id="onlySaved"> 只顯示已儲存</label>
+    <button class="btn btn-ghost" id="clearFilters">清除所有篩選</button>
+  </aside>
+
+  <section class="results">
+    <div class="results-head"><h2 id="resultTitle">最新職位</h2><span id="resultCount"></span></div>
+    <div id="jobList"></div>
+    <div id="emptyState" class="empty" hidden>暫時冇符合條件嘅職位，試下放寬篩選條件。</div>
+  </section>
+</main>
+
+<section class="container post-section" id="post">
+  <h2>僱主刊登職位 Post a Job</h2>
+  <p class="muted">填寫以下表格，新職位會即時加入列表（儲存於本機瀏覽器）。</p>
+  <form id="postForm" class="card form-grid">
+    <label>職位名稱 *<input required name="title" placeholder="例如：Senior Clerk 高級文員"></label>
+    <label>公司名稱 *<input required name="company" placeholder="例如：ABC Limited"></label>
+    <label>行業分類 *<select required name="category" id="postCategory"></select></label>
+    <label>工作地區 *<select required name="location" id="postLocation"></select></label>
+    <label>工作類型 *<select required name="type"><option>Full-time 全職</option><option>Part-time 兼職</option><option>Contract 合約</option></select></label>
+    <label>月薪下限 (HK$) *<input required type="number" min="0" step="500" name="salaryMin" placeholder="20000"></label>
+    <label>月薪上限 (HK$)<input type="number" min="0" step="500" name="salaryMax" placeholder="28000"></label>
+    <label class="full">職位描述 *<textarea required name="description" rows="3" placeholder="工作內容…"></textarea></label>
+    <label class="full">入職要求 *<textarea required name="requirements" rows="3" placeholder="學歷、經驗、技能…"></textarea></label>
+    <button class="btn btn-primary full" type="submit">刊登職位</button>
+    <p id="postSuccess" class="success full" hidden>✅ 職位已成功刊登！</p>
+  </form>
+</section>
+
+<footer><div class="container"><p>JobBoard HK 搵工易 — 示範網站，職位資料為範例，不構成招聘要約。 © 2026 JobBoard HK</p></div></footer>
+
+<!-- Job detail modal -->
+<div id="jobModal" class="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="關閉">×</button>
+    <div id="modalContent"></div>
+    <h3>申請呢份工 Apply Now</h3>
+    <form id="applyForm" class="form-grid">
+      <label>姓名 *<input required name="name" placeholder="陳大文"></label>
+      <label>電郵 *<input required type="email" name="email" placeholder="you@example.com"></label>
+      <label>電話 *<input required name="phone" placeholder="9123 4567"></label>
+      <label class="full">求職信 / 自我介紹<textarea name="cover" rows="3" placeholder="簡單介紹你嘅經驗同點解適合呢份工…"></textarea></label>
+      <button class="btn btn-primary full" type="submit">提交申請</button>
+      <p id="applySuccess" class="success full" hidden>✅ 申請已提交！我哋已記錄你嘅申請（示範功能，資料只儲存於本機）。</p>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
